@@ -11,15 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('dosens', function (Blueprint $table) {
-            $table->string('no_hp', 15)->nullable()->after('email');
+        Schema::create('book', function (Blueprint $t) {
+            $t->id(); $t->string('judul'); $t->timestamps(); 
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
-        Schema::table('dosens', function (Blueprint $table) {
-            $table->dropColumn('no_hp');
-        });
+        Schema::dropIfExists('books');
     }
 };

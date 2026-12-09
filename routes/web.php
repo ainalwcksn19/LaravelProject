@@ -5,6 +5,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\BukuController;
+use App\Http\Controllers\PeminjamanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,7 +21,9 @@ Route::get('/jurusan', [JurusanController::class, 'index'])->name('jurusan.index
 
 Route::get('/jurusan/create', [JurusanController::class, 'create'])->name('jurusan.create');
 
-Route::get('/jurusan/{id}', [JurusanController::class, 'show'])->name('jurusan.show');
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])->name('jurusan.update');
 
 Route::post('/jurusan', [JurusanController::class, 'store'])->name('jurusan.store');
 
@@ -37,3 +40,12 @@ Route::get('/buku', [BukuController::class, 'index']);
 Route::get('/buku/create', [BukuController::class, 'create']);
 
 Route::post('/buku', [BukuController::class, 'store']);
+
+Route::get('/', fn() => redirect('/inner'));
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});

@@ -14,25 +14,31 @@
     <a href="{{ route('jurusan.create') }}">Tambah Jurusan</a>
 
     <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
+       <thead>
             <tr>
                 <th>No</th>
                 <th>Kode</th>
-                <th>Nama Jurusan</th>
+                <th>Nama</th>
+                <th>Jenjang</th>
+                <th>Akreditasi</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
-            @forelse ($jurusans as $jurusan)
+            @foreach ($jurusans as $jurusan)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $jurusan->kode }}</td>
                     <td>{{ $jurusan->nama }}</td>
+                    <td>{{ $jurusan->jenjang }}</td>
+                    <td>{{ $jurusan->akreditasi }}</td>
+                    <td>{{ $jurusan->keterangan }}</td>
+                    <td>
+                        <a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a>
+                    </td>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="3">Belum ada data jurusan.</td>
-                </tr>
-            @endforelse
+            @endforeach
         </tbody>
     </table>
 </body>

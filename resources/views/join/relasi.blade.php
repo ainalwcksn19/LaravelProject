@@ -1,0 +1,13 @@
+@extends('layouts.app')
+@section('judul', 'Relasi Eloquent: with()')
+@section('isi')
+<table>
+  <tr><th>No</th><th>Anggota</th><th>Buku</th><th>Tanggal</th></tr>
+  @foreach ($data as $row)
+  <tr>
+    <td>{{ $loop->iteration }}</td><td>{{ $row->anggota->nama }}</td>
+    <td>{{ $row->book->judul }}</td><td>{{ $row->tanggal_pinjam }}</td>
+  </tr>
+  @endforeach
+</table>
+@endsection

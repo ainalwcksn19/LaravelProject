@@ -11,11 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('jurusans', function (Blueprint $table) {
-            $table->id();
-            $table->string('kode', 5)->unique();
-            $table->string('nama', 100);
-            $table->timestamps();
+        Schema::create('peminjaman', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('anggota_id')->constrained('anggota');
+            $t->foreignId('book_id')->constrained('book');
+            $t->date('tanggal_pinjam'); $t->timestamps(); 
         });
     }
 
@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('jurusan');
+        Schema::dropIfExists('peminjamen');
     }
 };
