@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BukuController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,3 +31,9 @@ Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])->name(
 Route::post('/matakuliah', [MatakuliahController::class, 'store'])->name('matakuliah.store');
 
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])->name('matakuliah.show');
+
+Route::get('/buku', [BukuController::class, 'index']);
+
+Route::get('/buku/create', [BukuController::class, 'create']);
+
+Route::post('/buku', [BukuController::class, 'store']);
